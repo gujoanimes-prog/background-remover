@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <!--
+      Production: set your Render API origin before script.js loads.
+      Example in WordPress Custom HTML (first lines):
+      <script>window.API_BASE_URL = "https://your-app.onrender.com";</script>
+    -->
+    <script>
+      window.API_BASE_URL = window.API_BASE_URL || "https://your-app.onrender.com";
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Full-stack AI</p>
+        <h1>AI Image Studio</h1>
+        <p class="lede">
+          Generate images from text or upscale uploads. API keys stay on the server.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="gen-title">
+          <div class="card-head">
+            <h2 id="gen-title">Generate image</h2>
+            <p class="muted">POST <code>/api/generate-image</code> · SDXL via Replicate</p>
+          </div>
+          <label class="field">
+            <span>Prompt</span>
+            <textarea id="promptInput" rows="3" placeholder="Describe the image you want…"></textarea>
+          </label>
+          <button type="button" class="btn primary" id="generateBtn">Generate</button>
+          <div class="status" id="generateStatus" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Generating…</span>
+          </div>
+          <p class="error" id="generateError" role="alert"></p>
+          <div class="result-wrap">
+            <img id="generateResult" class="result-img" alt="Generated result" loading="lazy" hidden />
+            <p class="placeholder" id="generatePlaceholder">Result appears here</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="up-title">
+          <div class="card-head">
+            <h2 id="up-title">Upscale image</h2>
+            <p class="muted">POST <code>/api/upscale</code> · Real-ESRGAN via Replicate</p>
+          </div>
+          <label class="field">
+            <span>Image file</span>
+            <input type="file" id="upscaleFile" accept="image/png,image/jpeg,image/jpg,image/webp" />
+          </label>
+          <div class="preview-row">
+            <div class="thumb">
+              <span class="thumb-label">Preview</span>
+              <img id="upscalePreview" class="thumb-img" alt="" loading="lazy" hidden />
+              <span class="thumb-empty" id="upscalePreviewEmpty">No file selected</span>
+            </div>
+            <label class="field inline">
+              <span>Scale (1–10)</span>
+              <input type="number" id="upscaleScale" min="1" max="10" value="4" />
+            </label>
+          </div>
+          <button type="button" class="btn primary" id="upscaleBtn" disabled>Upscale</button>
+          <div class="status" id="upscaleStatus" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Upscaling…</span>
+          </div>
+          <p class="error" id="upscaleError" role="alert"></p>
+          <div class="result-wrap">
+            <img id="upscaleResult" class="result-img" alt="Upscaled result" loading="lazy" hidden />
+            <p class="placeholder" id="upscalePlaceholder">Result appears here</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <p class="muted">
+          API base:
+          <strong id="apiBaseDisplay"></strong>
+        </p>
+      </footer>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
